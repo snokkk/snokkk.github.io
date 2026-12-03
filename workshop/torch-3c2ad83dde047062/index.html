@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive, noimageindex" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="theme-color" content="#efeee8" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="studio.css" />
+    <title>Примерочная фонарика · Imposter 3D</title>
+    <script type="module" src="studio.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="frame">
+        <span class="brand">SNOWBAT</span><span class="mast-rule"></span><span>Imposter 3D</span>
+      </div>
+    </header>
+    <main class="frame">
+      <h1>Примерочная фонарика</h1>
+      <p class="lead">
+        Нанесите свою текстуру на игровую модель и проверьте, как рисунок сходится на стыках.
+      </p>
+      <div class="workspace">
+        <section class="viewer" aria-label="Интерактивная модель фонарика">
+          <div class="view-head">
+            <span class="view-label"><span class="view-dot"></span>3D-модель</span
+            ><span class="model-id" lang="en">BuildersTorch</span>
+          </div>
+          <div class="stage">
+            <img
+              id="poster"
+              src="assets/poster.webp"
+              width="680"
+              height="480"
+              alt="Жёлтый строительный фонарик с чёрной рукояткой"
+            />
+            <canvas
+              id="model"
+              hidden
+              tabindex="0"
+              aria-label="Модель фонарика. Вращение — стрелками, масштаб — плюсом и минусом."
+              >В браузере недоступна 3D-примерка.</canvas
+            >
+          </div>
+          <div class="view-foot">
+            <span id="view-tip">Потяните, чтобы повернуть</span>
+            <div class="camera" aria-label="Управление камерой">
+              <button
+                type="button"
+                class="cam-step"
+                id="smaller"
+                disabled
+                aria-label="Отдалить модель"
+              >
+                −
+              </button>
+              <button
+                type="button"
+                class="cam-step"
+                id="larger"
+                disabled
+                aria-label="Приблизить модель"
+              >
+                +
+              </button>
+              <button type="button" id="home" disabled>Сбросить вид</button>
+            </div>
+          </div>
+        </section>
+        <section class="tools" aria-labelledby="texture-title">
+          <h2 id="texture-title">Своя текстура</h2>
+          <div class="drop" id="drop">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 32 32"
+              width="32"
+              height="32"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M16 21V5m-6 6 6-6 6 6M5 21v5a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-5" />
+            </svg>
+            <label for="file">Выбрать файл</label>
+            <span>или перетащить сюда</span>
+            <input
+              type="file"
+              id="file"
+              accept="image/png,image/jpeg,image/webp"
+              disabled
+              aria-describedby="format"
+            />
+          </div>
+          <p id="format" class="format">
+            PNG, JPG или WebP. Для работы используйте квадратную карту 2048 × 2048.
+          </p>
+          <p id="status" role="status" aria-live="polite">Загрузка модели…</p>
+          <noscript
+            ><p>
+              Для интерактивной примерки включите JavaScript. Карту и шаблон можно скачать ниже.
+            </p></noscript
+          >
+          <div class="presets">
+            <h3>Примерить образец</h3>
+            <div class="swatches">
+              <button data-finish="yellow" type="button" aria-pressed="true" disabled>
+                <i class="yellow" aria-hidden="true"></i>Жёлтый
+              </button>
+              <button data-finish="sweater" type="button" aria-pressed="false" disabled>
+                <i class="sweater" aria-hidden="true"></i>Свитер
+              </button>
+            </div>
+          </div>
+          <p class="privacy">Выбранный файл остаётся в вашем браузере.</p>
+        </section>
+      </div>
+      <section class="guide" aria-labelledby="guide-title">
+        <div class="guide-copy">
+          <h2 id="guide-title">Карта деталей</h2>
+          <p>
+            Откройте белую основу в редакторе и наложите поверх прозрачный слой с подписями в
+            масштабе 100 %. Перед экспортом скина скройте подсказки.
+          </p>
+          <p>
+            Правый и левый бок определены при взгляде от задней крышки к линзе. На карте луч
+            направлен вправо на правой боковине и влево на левой. Стекло использует отдельный
+            материал.
+          </p>
+          <div class="downloads">
+            <a href="assets/neutral.png" download="BuildersTorch-base-2048.png"
+              >Скачать белую основу <span>PNG · 2048 × 2048</span></a
+            >
+            <a href="assets/overlay.png" download="BuildersTorch-UV-overlay-2048.png"
+              >Скачать слой с подписями <span>PNG · 2048 × 2048</span></a
+            >
+          </div>
+        </div>
+        <figure>
+          <a
+            href="assets/guide.png"
+            target="_blank"
+            rel="noopener"
+            aria-label="Открыть полную карту деталей в новой вкладке"
+            ><img
+              src="assets/guide-preview.webp"
+              width="1000"
+              height="788"
+              loading="lazy"
+              alt="Карта UV с подписями корпуса, рукоятки, отражателя и кромок фонарика"
+          /></a>
+          <figcaption>
+            <a href="assets/guide.png" target="_blank" rel="noopener">Открыть карту целиком ↗</a>
+          </figcaption>
+        </figure>
+      </section>
+    </main>
+  </body>
+</html>
