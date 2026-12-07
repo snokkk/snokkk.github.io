@@ -83,6 +83,7 @@
         "uses:GoogleTranslateWidget",
         "contains:Imposter3DReleaseNotes",
         "linksTo:InOurMidstHubPage",
+        "contains:Version12_3_2",
         "contains:Version12_3_1",
         "contains:Version12_3_0",
         "contains:Version12_2_3",
